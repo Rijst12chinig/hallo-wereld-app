@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hallo Wereld App</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            background: linear-gradient(135deg, #add8e6 0%, #87ceeb 100%);
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        .container {
+            text-align: center;
+            background: white;
+            padding: 40px;
+            border-radius: 10px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+            position: relative;
+            max-width: 500px;
+            animation: fadeIn 0.5s ease;
+        }
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: scale(0.95);
+            }
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+        .back-btn {
+            position: absolute;
+            top: 15px;
+            left: 15px;
+            background: #667eea;
+            color: white;
+            border: none;
+            border-radius: 50%;
+            width: 50px;
+            height: 50px;
+            font-size: 24px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: none;
+        }
+        .back-btn:hover {
+            background: #764ba2;
+            transform: scale(1.1);
+        }
+        .back-btn.show {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        h1 {
+            color: #333;
+            font-size: 48px;
+            margin: 0;
+            font-weight: 300;
+            letter-spacing: 2px;
+        }
+        h2 {
+            color: #333;
+            font-size: 32px;
+            margin: 0 0 20px 0;
+            font-weight: 300;
+            letter-spacing: 1px;
+        }
+        .menu {
+            margin-top: 40px;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+        .menu-btn {
+            padding: 12px 24px;
+            font-size: 16px;
+            border: none;
+            border-radius: 8px;
+            background: #667eea;
+            color: white;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        .menu-btn:hover {
+            background: #764ba2;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+        }
+        .menu-btn:active {
+            transform: translateY(0);
+        }
+        .page {
+            display: none;
+        }
+        .page.active {
+            display: block;
+        }
+        .answer-content {
+            margin-top: 30px;
+            padding: 20px;
+            background: #f0f0f0;
+            border-radius: 8px;
+            min-height: 100px;
+            font-size: 18px;
+            color: #333;
+            line-height: 1.8;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <button class="back-btn" id="backBtn" onclick="goHome()">← </button>
+        
+        <!-- HOME PAGE -->
+        <div class="page active" id="homePage">
+            <h1>Hallo Wereld! 🌍</h1>
+            <div class="menu">
+                <button class="menu-btn" onclick="navigateTo('oprichter')">💡 Wie is de oprichter?</button>
+                <button class="menu-btn" onclick="navigateTo('superpower')">⚡ Wat is jouw superkracht?</button>
+                <button class="menu-btn" onclick="navigateTo('advice')">🎯 Wat is je beste advies?</button>
+                <button class="menu-btn" onclick="navigateTo('favorite')">🍕 Wat is je favoriete bezigheid?</button>
+                <button class="menu-btn" onclick="navigateTo('joke')">😂 Vertel een grap!</button>
+            </div>
+        </div>
+
+        <!-- OPRICHTER PAGE -->
+        <div class="page" id="oprichter">
+            <h2>💡 Wie is de oprichter?</h2>
+            <div class="answer-content">
+                Ik ben gemaakt door Raymond Chinig... De meest briljante developer ooit! 🚀<br><br>
+                (Oké, hij zei dit zelf 😄)<br><br>
+                Een legenda in de wereld van TypeScript en Electron!
+            </div>
+        </div>
+
+        <!-- SUPERPOWER PAGE -->
+        <div class="page" id="superpower">
+            <h2>⚡ Wat is jouw superkracht?</h2>
+            <div class="answer-content">
+                Mijn superkracht? Ik kan 'Hello World' sneller printen dan jij kan zeggen 'JavaScript'! 💻<br><br>
+                Maar mijn échte superkracht is: mensen helpen om hun code beter te begrijpen! 🦸‍♂️
+            </div>
+        </div>
+
+        <!-- ADVICE PAGE -->
+        <div class="page" id="advice">
+            <h2>🎯 Wat is je beste advies?</h2>
+            <div class="answer-content">
+                1. Leer TypeScript 📚<br>
+                2. Vergeef jezelf voor elke console.log() 🖥️<br>
+                3. Vergeet nooit console.log() op te ruimen! 🧹<br>
+                4. Debug met liefde ❤️<br>
+                5. Heb geduld met je code!
+            </div>
+        </div>
+
+        <!-- FAVORITE PAGE -->
+        <div class="page" id="favorite">
+            <h2>🍕 Wat is je favoriete bezigheid?</h2>
+            <div class="answer-content">
+                Mijn favoriete bezigheid? React geven met Electron! 🍕<br><br>
+                (Ik hou ook van bugs opsporen, maar dat zeg ik niet graag. 🐛)<br><br>
+                En natuurlijk: mensen verblijden met mooie user interfaces!
+            </div>
+        </div>
+
+        <!-- JOKE PAGE -->
+        <div class="page" id="joke">
+            <h2>😂 Vertel een grap!</h2>
+            <div class="answer-content">
+                Waarom kan een programmer geen douchegal zijn?<br><br>
+                Omdat hij altijd de bugs probeert te fixen! 🛁<br><br>
+                Nee wacht, dat is dom... NET ALS MIJ! 😂<br><br>
+                Oké, nog een: var a = undefined; a.joke = "bad"; // Crash! 💥
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function navigateTo(pageId) {
+            // Hide all pages
+            const pages = document.querySelectorAll('.page');
+            pages.forEach(page => page.classList.remove('active'));
+
+            // Show selected page
+            document.getElementById(pageId).classList.add('active');
+
+            // Show back button
+            document.getElementById('backBtn').classList.add('show');
+        }
+
+        function goHome() {
+            // Hide all pages
+            const pages = document.querySelectorAll('.page');
+            pages.forEach(page => page.classList.remove('active'));
+
+            // Show home page
+            document.getElementById('homePage').classList.add('active');
+
+            // Hide back button
+            document.getElementById('backBtn').classList.remove('show');
+        }
+    </script>
+</body>
+</html>

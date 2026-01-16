@@ -1,0 +1,45 @@
+{
+  "name": "test-voor-vs",
+  "version": "1.0.1",
+  "description": "",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "dev": "tsc && electron .",
+    "build": "tsc && electron-builder"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "module",
+  "devDependencies": {
+    "electron": "^40.0.0",
+    "electron-builder": "^25.1.0",
+    "typescript": "^5.9.3"
+  },
+  "build": {
+    "appId": "com.nexus.hallo-wereld",
+    "productName": "Hallo Wereld",
+    "files": [
+      "main.js",
+      "index.html",
+      "package.json"
+    ],
+    "mac": {
+      "target": [
+        "dmg",
+        "zip"
+      ],
+      "category": "public.app-category.utilities",
+      "icon": "build/icon.icns"
+    },
+    "publish": {
+      "provider": "github",
+      "owner": "Rijst12chinig",
+      "repo": "hallo-wereld-app"
+    }
+  },
+  "dependencies": {
+    "electron-updater": "^6.7.3"
+  }
+}
